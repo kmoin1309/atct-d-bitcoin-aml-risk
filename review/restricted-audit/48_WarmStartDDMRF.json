@@ -1,0 +1,8 @@
+{
+  "width": 48,
+  "model": "WarmStartDDMRF",
+  "ap": 0.7393712499612687,
+  "macro": 0.37517167550323743,
+  "weighted": 0.4884579870729455,
+  "retrains": 8
+}

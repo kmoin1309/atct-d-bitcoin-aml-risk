@@ -1,0 +1,8 @@
+{
+  "width": 48,
+  "model": "SlidingWindowRF",
+  "ap": 0.7607800705254906,
+  "macro": 0.5025733068797641,
+  "weighted": 0.5272391505078485,
+  "retrains": 14
+}

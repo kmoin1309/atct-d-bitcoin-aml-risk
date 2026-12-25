@@ -1,0 +1,126 @@
+# =====================================================================
+# ATCT-D QRD 2027 Experimental Configuration (Protocol Version 2.0)
+# =====================================================================
+# Frozen prior to QRD 2027 v2 remediation experiments (2026-12-08).
+# Preserves all initial baseline artifacts (results/canonical/) and
+# QRD 2027 v1 artifacts (results/qrd2027/) untouched for provenance.
+# =====================================================================
+
+protocol:
+  version: "2.0-remediated"
+  frozen_date: "2026-12-08"
+  task_horizon: "retrospective_biweekly_batch_forensic_screening"
+  evaluation_period_status: "previously_examined_chronological_evaluation_period"
+  prior_test_exposure_disclosed: true
+  external_preregistration: false
+  v1_archived_output_dir: "results/qrd2027"
+  baseline_archived_output_dir: "results/canonical"
+
+dataset:
+  name: "Elliptic Bitcoin Transaction Dataset"
+  data_dir: "data/raw/elliptic"
+  cutoff: 34
+  verify_canonical_counts: true
+  feature_families:
+    local: [0, 93]      # 93 local transaction attributes (excluding timestep)
+    agg: [93, 165]      # 72 1-hop backward/forward aggregated neighborhood attributes
+    full: [0, 165]      # 165 total benchmark attributes
+  rolling_validation_origins:
+    - [18, 22]
+    - [22, 26]
+    - [26, 30]
+    - [30, 34]
+  test_timesteps: [35, 49]
+  retrospective_regime_split:
+    pre_shutdown: [35, 42]
+    post_shutdown: [43, 49]
+    retrospectively_identified: true
+  unknown_handling: "unlabeled_masked_in_loss_retained_in_graph_and_audited_in_full_stream"
+
+seeds: [7, 19, 31, 43, 59, 71, 83, 97, 109, 127]
+
+metrics:
+  capacities: [0.01, 0.02, 0.05, 0.10]
+  calibration_bins: 10
+  bootstrap_draws: 5000
+  block_bootstrap_size: 3
+  block_bootstrap_mode: "noncircular"
+  equivalence_margin_primary: 0.005     # Operational queue-resolution margin (<1 illicit case/window at Top-5%)
+  equivalence_margin_sensitivity: [0.005, 0.010, 0.020]
+  equivalence_margin_brier: 0.002
+
+granger_screening:
+  protocol: "pre_specified_single_rule_adf_gated"
+  primary_target: "illicit_prevalence"
+  sensitivity_targets: ["illicit_prevalence", "illicit_count"]
+  primary_lag: 2
+  sensitivity_lags: [1, 2, 3]
+  adf_alpha: 0.05
+  alpha: 0.05
+  multiple_testing: "fdr_bh"
+  legacy_audited_descriptors: 55        # 5 SCC-reachability ratios (3 ID-dependent on DAGs) + 50 spectral bins
+  exploratory_dag_invariants: 14        # Strictly permutation-invariant DAG descriptors (exploratory)
+
+models:
+  LogisticRegression:
+    class_weight: "balanced"
+    max_iter: 1000
+    grid_C: [0.1, 1.0, 10.0]
+    calibration_scope: "per_model_and_feature_family_oof_t_le_34"
+  RandomForest:
+    trees: 300
+    class_weight: "balanced_subsample"
+    n_jobs: 1
+    grid_min_samples_leaf: [1, 2, 5]
+    calibration_scope: "per_model_and_feature_family_oof_t_le_34"
+  HistGradientBoosting:
+    max_iter: 200
+    learning_rate: 0.05
+    class_weight: "balanced"
+    early_stopping: false
+    grid_max_leaf_nodes: [15, 31]
+    grid_l2_regularization: [0.0, 1.0, 10.0]
+    calibration_scope: "per_model_and_feature_family_oof_t_le_34"
+  MLP:
+    max_iter: 150
+    hidden_layer_sizes: [128, 64]
+    grid_alpha: [0.0001, 0.001, 0.01]
+    calibration_scope: "per_model_and_feature_family_oof_t_le_34"
+  GraphSAGEBinaryStrict:
+    architecture: "BinaryGraphSAGE"
+    hidden_channels: 128
+    out_channels: 2
+    aggregation: "mean"
+    dropout: 0.5
+    optimizer: "AdamW"
+    learning_rate: 0.001
+    weight_decay: 0.0005
+    scheduler: "CosineAnnealingLR"
+    epochs: 120
+    patience: 40
+    gradient_clip: 1.0
+    device: "cpu"
+    unknown_node_features: "real_scaled_features_masked_in_loss"
+    scaler_scope: "all_training_snapshot_nodes_t_le_34"
+    depth_controls_local: [1, 2, 3]
+    direction_controls_local: ["bidirectional", "backward", "forward", "directed_dual"]
+  AdaptiveRFControls:
+    role: "secondary_prequential_delayed_label_simulation"
+    retrain_window: 5000
+    label_delays_snapshots: [1, 2, 4]
+    variants:
+      - "StaticRF"
+      - "SlidingWindowRF"
+      - "ExpandingWindowRF"
+      - "DDM_WarmStart_RF"
+      - "DDM_Uncalibrated_Legacy_RF"
+
+graph_regimes:
+  - "none"
+  - "edge_shuffle"       # destination-permuted ablation (preserves edge count & out-degree on 68.03%, in-degree on 0.68%)
+  - "degree_preserving"  # exact directed double-edge-swap rewiring
+  - "edge_removed"
+
+output_dir: "results/qrd2027_v2"
+figures_dir: "figures/qrd2027_v2"
+tables_dir: "research-paper/tables_qrd2027_v2"

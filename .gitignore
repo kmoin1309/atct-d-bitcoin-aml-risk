@@ -1,0 +1,53 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/raw/
+.kaggle/
+data/processed/
+*.egg-info/
+.DS_Store
+
+# Results: publish compact QRD 2027 v2 CSV/JSON summaries, leakage sensitivity artifacts, and v1 parity inputs
+results/*
+!results/.gitkeep
+!results/qrd2027_v2/
+results/qrd2027_v2/*
+!results/qrd2027_v2/*.csv
+!results/qrd2027_v2/*.json
+!results/qrd2027_v2_leakage_sensitivity/
+results/qrd2027_v2_leakage_sensitivity/*
+!results/qrd2027_v2_leakage_sensitivity/*.csv
+!results/qrd2027_v2_leakage_sensitivity/*.json
+!results/qrd2027/
+results/qrd2027/*
+!results/qrd2027/graphsage_per_seed.csv
+!results/qrd2027/graphsage_per_timestep.csv
+!results/qrd2027/rewiring_diagnostics.csv
+
+# Figures: publish QRD 2027 v2 publication figures only
+figures/*
+!figures/qrd2027_v2/
+figures/qrd2027_v2/*
+!figures/qrd2027_v2/*.png
+!figures/qrd2027_v2/*.pdf
+
+# Scripts: publish QRD 2027 reproducible pipeline scripts only
+scripts/*
+!scripts/qrd2027/
+scripts/qrd2027/*
+!scripts/qrd2027/*.py
+
+# Keep manuscript LaTeX/PDF and submission/review bundles private until post-review publication
+research-paper/
+submission/
+ATCT-D_QRD2027_Independent_Review.zip
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

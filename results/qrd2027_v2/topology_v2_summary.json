@@ -1,0 +1,136 @@
+{
+  "elapsed_seconds": 19.73,
+  "n_snapshots": 49,
+  "all_49_snapshots_strict_dag": true,
+  "max_scc_size_all_49": 1,
+  "n_nontrivial_sccs_all_49": 0,
+  "raw_edges_same_timestep": 234355,
+  "raw_edges_cross_timestep": 0,
+  "total_nodes": 203769,
+  "nodes_with_outgoing_edge": 166345,
+  "frac_nodes_with_outgoing_edge": 0.816341,
+  "nodes_with_incoming_edge": 148447,
+  "frac_nodes_with_incoming_edge": 0.728506,
+  "relabeling_max_abs_diff_dag_invariants": 0.0,
+  "relabeling_max_abs_diff_bowtie_lex_max": 0.191312,
+  "anchor_comparisons": {
+    "lex_max_vs_lex_min": {
+      "in": {
+        "lex_max_mean": 0.0058163038681785665,
+        "lex_min_mean": 0.006932364147378781,
+        "pearson_r": 0.4936,
+        "spearman_r": -0.0064,
+        "max_abs_swing": 0.042,
+        "max_swing_timestep": 18,
+        "max_swing_lex_max_val": 0.0562,
+        "max_swing_lex_min_val": 0.0142
+      },
+      "out": {
+        "lex_max_mean": 0.009043484733286653,
+        "lex_min_mean": 0.005134507826773616,
+        "pearson_r": -0.0028,
+        "spearman_r": 0.2789,
+        "max_abs_swing": 0.1881,
+        "max_swing_timestep": 6,
+        "max_swing_lex_max_val": 0.1906,
+        "max_swing_lex_min_val": 0.0025
+      },
+      "tendril": {
+        "lex_max_mean": 0.9848534000726716,
+        "lex_min_mean": 0.9876463166999845,
+        "pearson_r": 0.2602,
+        "spearman_r": 0.1601,
+        "max_abs_swing": 0.1795,
+        "max_swing_timestep": 6,
+        "max_swing_lex_max_val": 0.8075,
+        "max_swing_lex_min_val": 0.9871
+      }
+    },
+    "lex_max_vs_max_out_degree": {
+      "in": {
+        "lex_max_mean": 0.0058163038681785665,
+        "max_out_degree_mean": 0.0008075624257430419,
+        "pearson_r": -0.0517,
+        "spearman_r": 0.0057,
+        "max_abs_swing": 0.0841,
+        "max_swing_timestep": 4,
+        "max_swing_lex_max_val": 0.0841,
+        "max_swing_max_out_degree_val": 0.0
+      },
+      "out": {
+        "lex_max_mean": 0.009043484733286653,
+        "max_out_degree_mean": 0.028082693371917242,
+        "pearson_r": -0.0405,
+        "spearman_r": -0.2994,
+        "max_abs_swing": 0.1636,
+        "max_swing_timestep": 6,
+        "max_swing_lex_max_val": 0.1906,
+        "max_swing_max_out_degree_val": 0.027
+      },
+      "tendril": {
+        "lex_max_mean": 0.9848534000726716,
+        "max_out_degree_mean": 0.9708229328764765,
+        "pearson_r": -0.0803,
+        "spearman_r": -0.161,
+        "max_abs_swing": 0.1652,
+        "max_swing_timestep": 6,
+        "max_swing_lex_max_val": 0.8075,
+        "max_swing_max_out_degree_val": 0.9727
+      }
+    },
+    "lex_max_vs_max_in_degree": {
+      "in": {
+        "lex_max_mean": 0.0058163038681785665,
+        "max_in_degree_mean": 0.0885988767552119,
+        "pearson_r": -0.0734,
+        "spearman_r": -0.0731,
+        "max_abs_swing": 0.4924,
+        "max_swing_timestep": 6,
+        "max_swing_lex_max_val": 0.0016,
+        "max_swing_max_in_degree_val": 0.494
+      },
+      "out": {
+        "lex_max_mean": 0.009043484733286653,
+        "max_in_degree_mean": 0.0004386484776467805,
+        "pearson_r": -0.0348,
+        "spearman_r": -0.0515,
+        "max_abs_swing": 0.1902,
+        "max_swing_timestep": 6,
+        "max_swing_lex_max_val": 0.1906,
+        "max_swing_max_in_degree_val": 0.0005
+      },
+      "tendril": {
+        "lex_max_mean": 0.9848534000726716,
+        "max_in_degree_mean": 0.910675663441278,
+        "pearson_r": 0.4248,
+        "spearman_r": -0.1199,
+        "max_abs_swing": 0.4104,
+        "max_swing_timestep": 10,
+        "max_swing_lex_max_val": 0.9985,
+        "max_swing_max_in_degree_val": 0.5881
+      }
+    }
+  },
+  "dag_invariants_summary": {
+    "n_descriptors": 14,
+    "n_testable_train": 12,
+    "n_constant_train": 2,
+    "primary_lag2_n_unadjusted": 2,
+    "primary_lag2_n_bh_all14": 1,
+    "primary_lag2_n_bh_testable": 1,
+    "primary_lag2_min_p": 0.003098,
+    "primary_lag2_min_q_all14": 0.043374,
+    "primary_lag2_min_q_testable": 0.037178,
+    "primary_lag2_unadjusted_features": [
+      "wcc_ratio",
+      "edge_node_ratio"
+    ]
+  },
+  "legacy55_summary": {
+    "n_descriptors": 55,
+    "n_id_dependent_on_dag": 3,
+    "n_testable_train": 33,
+    "primary_lag2_n_unadjusted": 7,
+    "primary_lag2_n_bh": 0
+  }
+}

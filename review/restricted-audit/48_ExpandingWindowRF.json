@@ -1,0 +1,8 @@
+{
+  "width": 48,
+  "model": "ExpandingWindowRF",
+  "ap": 0.7839742111782207,
+  "macro": 0.48467993753803085,
+  "weighted": 0.5475530932594644,
+  "retrains": 14
+}

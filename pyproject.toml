@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atct-d-qrd2027"
+version = "2.0.0"
+description = "ATCT-D: Quantitative model-risk audit for illicit Bitcoin transaction risk screening (QRD 2027)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "networkx>=3.2",
+  "scikit-learn>=1.4",
+  "PyYAML>=6.0",
+  "scipy>=1.11",
+  "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+gnn = ["torch>=2.1", "torch-geometric>=2.5"]
+viz = ["matplotlib>=3.8"]
+causal = ["statsmodels>=0.14"]
+topology = ["networkx>=3.2"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+atct-synthetic = "atct.cli:main"
+atct-elliptic-pilot = "atct.elliptic_cli:main"
+atct-elliptic-sanity = "atct.elliptic_sanity_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

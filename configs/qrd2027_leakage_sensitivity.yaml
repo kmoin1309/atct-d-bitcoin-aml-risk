@@ -1,0 +1,46 @@
+# =====================================================================
+# ATCT-D QRD 2027 Leakage-Restricted Feature Sensitivity Configuration
+# =====================================================================
+# Companion configuration to configs/qrd2027.yaml for the Safar et al.
+# (2026) feature-availability sensitivity audit. Preserves all
+# results/qrd2027_v2/ and results/qrd2027/ outputs untouched.
+# =====================================================================
+
+protocol:
+  parent_config: "configs/qrd2027.yaml"
+  script: "scripts/qrd2027/run_v2_leakage_sensitivity.py"
+  output_dir: "results/qrd2027_v2_leakage_sensitivity"
+  feature_mapping_csv: "results/qrd2027_v2_leakage_sensitivity/elliptic_165_feature_mapping.csv"
+  source_semantics:
+    citation: "Safar, M., Pluskal, J., Vesely, V., & Rysavy, O. (2026). Forensic Science International: Digital Investigation, 57, 302124."
+    doi: "10.1016/j.fsidi.2026.302124"
+    repository: "https://github.com/nesfit/DeanonymizedEllipticBitcoinDataset"
+  cutoff: 34
+  rolling_validation_origins:
+    - [18, 22]
+    - [22, 26]
+    - [26, 30]
+    - [30, 34]
+  test_timesteps: [35, 49]
+  seeds_stochastic: [7, 19, 31, 43, 59, 71, 83, 97, 109, 127]
+  deterministic_models: ["LogisticRegression", "HistGradientBoosting"]
+  important_caveats:
+    - "Temporally admissible by recovered semantics does NOT imply entity- or address-independent train/test splits (Safar et al., 2026, Sec. 4.3)."
+    - "Subset restriction jointly alters feature dimensionality and historical information content (e.g., omitting dynamic point-in-time address history); AP reductions cannot be attributed solely to leakage removal."
+    - "Adaptive RF and GraphSAGE depth/direction experiments were not re-executed on restricted feature subsets."
+
+feature_partition_elliptic_1based:
+  tx_only_18: [2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22]
+  in_tx_30: [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130]
+  in_tx_no_height_24: [95, 96, 97, 98, 99, 100, 107, 108, 109, 110, 111, 112, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130]
+  addr_leaked_72: "23..94 (fixed future block height 575,059)"
+  fwd_leaked_30: "131..148 and 155..166 (future spending output transactions)"
+  unidentified_15: [4, 8, 16, 113, 114, 115, 116, 117, 118, 149, 150, 151, 152, 153, 154]
+
+evaluated_subsets:
+  tx_only_18: "18 historically available transaction-scoped features"
+  causal_42_no_height: "42 historically available features (tx_only_18 + in_tx_no_height_24; code key preserved for artifact parity)"
+  causal_48: "48 historically available features (tx_only_18 + in_tx_30; code key preserved for artifact parity)"
+  addr_leaked_72: "72 fixed-cutoff (block 575,059) address-derived features alone"
+  fwd_leaked_30: "30 future output-transaction features alone"
+  unidentified_15: "15 unidentified features alone"
